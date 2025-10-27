@@ -1,0 +1,7 @@
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.alert.auto-dismiss {
+  transition: opacity 0.5s ease-out;
+}

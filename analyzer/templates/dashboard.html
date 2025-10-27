@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Skill Gap Analyzer{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+
+  <!-- Welcome Section -->
+  <div class="row mb-4 text-center">
+    <h2 class="fw-bold text-primary">Welcome, {{ user.first_name|default:user.username }}</h2>
+    <p class="text-muted">Track your progress, analyze your skills, and explore insights below.</p>
+  </div>
+
+  <!-- Cards Section -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm border-0 text-center p-3 bg-light">
+        <h6 class="text-secondary fw-bold">Total Analyses</h6>
+        <p class="display-6 text-primary fw-bold">12</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm border-0 text-center p-3 bg-light">
+        <h6 class="text-secondary fw-bold">Skills Improved</h6>
+        <p class="display-6 text-success fw-bold">8</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm border-0 text-center p-3 bg-light">
+        <h6 class="text-secondary fw-bold">Pending Reviews</h6>
+        <p class="display-6 text-warning fw-bold">3</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm border-0 text-center p-3 bg-light">
+        <h6 class="text-secondary fw-bold">AI Recommendations</h6>
+        <p class="display-6 text-info fw-bold">5</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Analyses Table -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-primary text-white fw-bold">Recent Analyses</div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Date</th>
+            <th>Skill Area</th>
+            <th>Result</th>
+            <th>AI Feedback</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2025-10-16</td>
+            <td>Data Analysis</td>
+            <td><span class="badge bg-success">Improved</span></td>
+            <td>Good progress — focus on visualization techniques.</td>
+          </tr>
+          <tr>
+            <td>2025-10-10</td>
+            <td>Machine Learning</td>
+            <td><span class="badge bg-warning text-dark">Needs Work</span></td>
+            <td>Review regression algorithms and model tuning.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- AI Insights Section -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-dark text-white fw-bold">AI Insights</div>
+    <div class="card-body">
+      <p>Your AI assistant analyzed your last 5 skill submissions and found that your strongest domain is
+         <span class="fw-bold text-success">Python Programming</span>. You can improve further by exploring
+         <span class="text-primary">Data Structures</span> and <span class="text-primary">APIs</span>.
+      </p>
+      <button class="btn btn-primary btn-sm">View Detailed Report</button>
+    </div>
+  </div>
+
+  <!-- Progress Chart Placeholder -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-primary text-white fw-bold">Skill Progress Chart</div>
+    <div class="card-body text-center">
+      <canvas id="progressChart" height="150"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('progressChart').getContext('2d');
+  const progressChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      datasets: [{
+        label: 'Skill Improvement',
+        data: [10, 15, 20, 28, 35, 40],
+        borderColor: '#0d6efd',
+        backgroundColor: 'rgba(13,110,253,0.2)',
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+</script>
+{% endblock %}
