@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+  <h3 class="text-center mb-4">Analyze Your Skills</h3>
+
+  
+
+  <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="mb-3">
+        {{ form.skill_category.label_tag }}
+        {{ form.skill_category }}
+      </div>
+      <div class="mb-3">
+        {{ form.experience_level.label_tag }}
+        {{ form.experience_level }}
+      </div>
+      <div class="mb-3">
+        {{ form.additional_info.label_tag }}
+        {{ form.additional_info }}
+      </div>
+      <div class="mb-3">
+        {{ form.resume.label_tag }}
+        {{ form.resume }}
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Submit for Analysis</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

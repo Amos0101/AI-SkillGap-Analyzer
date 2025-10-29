@@ -12,6 +12,8 @@
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 </head>
 
 <body style="background-color:#f8f9fa;">
@@ -48,28 +50,34 @@
 
 <!-- Features Section -->
 <section id="features" class="py-5">
-  <div class="container text-center">
-    <h2 class="fw-bold mb-4 text-primary">Core Features</h2>
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-primary">Core features</h2>
+      <p class="text-muted">Designed for students, developers, and trainers to measure and improve skills.</p>
+    </div>
+
     <div class="row g-4">
       <div class="col-md-4" data-aos="zoom-in">
-        <div class="card shadow-sm border-0 p-4 h-100">
-          <div class="mb-3"><i class="bi bi-brain fs-1 text-primary"></i></div>
-          <h5 class="fw-bold">AI-Powered Analysis</h5>
-          <p class="text-muted">Automatically identify your strengths and skill gaps using intelligent machine learning models.</p>
+        <div class="p-4 feature-card h-100">
+          <div class="mb-3"><i class="bi bi-robot fs-2 text-primary"></i></div>
+          <h5 class="fw-bold">AI Skill Extraction</h5>
+          <p class="text-muted">Automatic skill extraction from CV or free text using NLP.</p>
         </div>
       </div>
-      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
-        <div class="card shadow-sm border-0 p-4 h-100">
-          <div class="mb-3"><i class="bi bi-graph-up-arrow fs-1 text-success"></i></div>
-          <h5 class="fw-bold">Personalized Insights</h5>
-          <p class="text-muted">Get tailored recommendations and visual progress tracking for every skill category.</p>
+
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="80">
+        <div class="p-4 feature-card h-100">
+          <div class="mb-3"><i class="bi bi-graph-up fs-2 text-success"></i></div>
+          <h5 class="fw-bold">Gap Analysis</h5>
+          <p class="text-muted">Compare your skills with job market requirements and get prioritized gaps.</p>
         </div>
       </div>
-      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
-        <div class="card shadow-sm border-0 p-4 h-100">
-          <div class="mb-3"><i class="bi bi-people fs-1 text-warning"></i></div>
-          <h5 class="fw-bold">Collaborative Growth</h5>
-          <p class="text-muted">Institutions and mentors can monitor performance and guide users toward improvement.</p>
+
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="160">
+        <div class="p-4 feature-card h-100">
+          <div class="mb-3"><i class="bi bi-journal-bookmark fs-2 text-warning"></i></div>
+          <h5 class="fw-bold">Personalized Learning Paths</h5>
+          <p class="text-muted">Receive tailored course and practice recommendations to close gaps.</p>
         </div>
       </div>
     </div>
@@ -77,27 +85,35 @@
 </section>
 
 <!-- How It Works -->
-<section id="howitworks" class="py-5 bg-light">
-  <div class="container text-center" data-aos="fade-up">
-    <h2 class="fw-bold text-primary mb-4">How It Works</h2>
-    <div class="row justify-content-center">
-      <div class="col-md-8">
-        <div class="timeline">
-          <div class="step mb-4">
-            <span class="badge bg-primary">1</span>
-            <h5 class="mt-2 fw-bold">Upload or Input Your Skills</h5>
-            <p class="text-muted">Enter your skill data or upload a CV/resume for analysis.</p>
-          </div>
-          <div class="step mb-4">
-            <span class="badge bg-primary">2</span>
-            <h5 class="mt-2 fw-bold">AI Analysis & Comparison</h5>
-            <p class="text-muted">Our model compares your profile with industry benchmarks to identify gaps.</p>
-          </div>
-          <div class="step">
-            <span class="badge bg-primary">3</span>
-            <h5 class="mt-2 fw-bold">View Your Dashboard</h5>
-            <p class="text-muted">See visual insights, reports, and recommendations instantly.</p>
-          </div>
+<section id="howitworks" class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-primary">How it works</h2>
+      <p class="text-muted">Simple three-step flow</p>
+    </div>
+
+    <div class="row justify-content-center g-3">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="how-step text-center p-3">
+          <span class="badge bg-primary rounded-pill mb-2">1</span>
+          <h6 class="fw-semibold">Upload or enter skills</h6>
+          <p class="text-muted small">Add your resume (PDF/DOCX) or type skills manually.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="how-step text-center p-3">
+          <span class="badge bg-primary rounded-pill mb-2">2</span>
+          <h6 class="fw-semibold">AI analyzes & compares</h6>
+          <p class="text-muted small">NLP extracts skills, compares to job benchmarks, ranks gaps.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="how-step text-center p-3">
+          <span class="badge bg-primary rounded-pill mb-2">3</span>
+          <h6 class="fw-semibold">Actionable recommendations</h6>
+          <p class="text-muted small">Get prioritized skill list, courses and practice tasks.</p>
         </div>
       </div>
     </div>

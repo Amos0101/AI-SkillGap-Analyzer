@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <h3 class="mb-4 text-center">Skill Analysis Results</h3>
+
+  <div class="card shadow p-4">
+    <h5>Skill Gap Score:</h5>
+    <p class="fs-4 fw-bold text-primary">{{ results.skill_score }}%</p>
+
+    <h5>Missing or Weak Skills:</h5>
+    <ul>
+      {% for skill in results.missing_skills %}
+        <li>{{ skill }}</li>
+      {% endfor %}
+    </ul>
+
+    <h5>Recommended Courses:</h5>
+    <ul>
+      {% for course in results.recommended_courses %}
+        <li>{{ course }}</li>
+      {% endfor %}
+    </ul>
+
+    <a href="{% url 'analyze_skills' %}" class="btn btn-outline-primary mt-3">← Back to Analyzer</a>
+  </div>
+</div>
+{% endblock %}
